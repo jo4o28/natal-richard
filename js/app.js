@@ -16,6 +16,8 @@
   const btnCloseCard = document.getElementById("btn-close-card");
   const btnToBack = document.getElementById("btn-to-back");
   const btnBackInside = document.getElementById("btn-back-inside");
+  const btnMobToRight = document.getElementById("btn-mob-to-right");
+  const btnMobToLeft = document.getElementById("btn-mob-to-left");
 
   const giftParcels = Array.from(document.querySelectorAll(".gift-parcel"));
 
@@ -179,42 +181,109 @@
 
   /* --------------------------------------------------------------
      3. DOBRA 3D REAL DO CARTÃO (CAPA ↔ ABERTO 2 PÁGS ↔ CONTRACAPA)
+        No celular (< 860px): 1 página por vez (0 → 1 → 2 → 3)
      -------------------------------------------------------------- */
+  let mobilePage = 0; // 0: capa | 1: pág 1 | 2: pág 2 | 3: verso
+  cardRig.dataset.mobilePage = "0";
+
+  function isMobileView() {
+    return window.innerWidth < 860;
+  }
+
+  function setMobilePage(page, withBurst = false) {
+    mobilePage = Math.max(0, Math.min(3, page));
+    cardRig.dataset.mobilePage = String(mobilePage);
+
+    const desktopEquiv = mobilePage === 0 ? "closed" : mobilePage === 3 ? "back" : "open";
+    cardState = desktopEquiv;
+    cardRig.classList.remove("state-closed", "state-open", "state-back");
+    cardRig.classList.add(`state-${desktopEquiv}`);
+
+    if (withBurst && mobilePage === 1) {
+      const rect = btnOpenCard.getBoundingClientRect();
+      launchSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2, 24);
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
   function setCardState(next, withBurst = false) {
     cardState = next;
     cardRig.classList.remove("state-closed", "state-open", "state-back");
     cardRig.classList.add(`state-${next}`);
+
+    if (next === "closed") mobilePage = 0;
+    else if (next === "back") mobilePage = 3;
+    else if (mobilePage === 0) mobilePage = 1;
+    else if (mobilePage === 3) mobilePage = 2;
+    cardRig.dataset.mobilePage = String(mobilePage);
 
     if (withBurst && next === "open") {
       const rect = btnOpenCard.getBoundingClientRect();
       launchSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2, 26);
     }
 
-    if (window.innerWidth < 860) {
+    if (isMobileView()) {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
   }
 
   btnOpenCard.addEventListener("click", (e) => {
     e.stopPropagation();
-    setCardState("open", true);
+    if (isMobileView()) setMobilePage(1, true);
+    else setCardState("open", true);
   });
   btnCloseCard.addEventListener("click", (e) => {
     e.stopPropagation();
-    setCardState("closed", false);
+    if (isMobileView()) setMobilePage(0, false);
+    else setCardState("closed", false);
   });
   btnToBack.addEventListener("click", (e) => {
     e.stopPropagation();
-    setCardState("back", false);
+    if (isMobileView()) setMobilePage(3, false);
+    else setCardState("back", false);
   });
   btnBackInside.addEventListener("click", (e) => {
     e.stopPropagation();
-    setCardState("open", false);
+    if (isMobileView()) setMobilePage(2, false);
+    else setCardState("open", false);
   });
+  if (btnMobToRight) {
+    btnMobToRight.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setMobilePage(2, false);
+    });
+  }
+  if (btnMobToLeft) {
+    btnMobToLeft.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setMobilePage(1, false);
+    });
+  }
+
+  // Swipe horizontal no celular para virar entre capa, pág 1, pág 2 e verso
+  let touchStartX = 0;
+  let touchStartY = 0;
+  cardRig.addEventListener("touchstart", (e) => {
+    touchStartX = e.changedTouches[0].clientX;
+    touchStartY = e.changedTouches[0].clientY;
+  }, { passive: true });
+  cardRig.addEventListener("touchend", (e) => {
+    if (!introFinished || !isMobileView()) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) < 55 || Math.abs(dx) < Math.abs(dy)) return;
+    if (dx < 0 && mobilePage < 3) setMobilePage(mobilePage + 1, mobilePage === 0);
+    else if (dx > 0 && mobilePage > 0) setMobilePage(mobilePage - 1, false);
+  }, { passive: true });
 
   // Setas do teclado também viram o cartão
   window.addEventListener("keydown", (e) => {
     if (!introFinished) return;
+    if (isMobileView()) {
+      if (e.key === "ArrowRight" && mobilePage < 3) setMobilePage(mobilePage + 1, mobilePage === 0);
+      else if (e.key === "ArrowLeft" && mobilePage > 0) setMobilePage(mobilePage - 1, false);
+      return;
+    }
     if (e.key === "ArrowRight") {
       if (cardState === "closed") setCardState("open", true);
       else if (cardState === "open") setCardState("back", false);
