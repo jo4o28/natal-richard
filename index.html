@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <meta name="theme-color" content="#240910"/>
+  <title>Feliz Natal, Sr Ludke! — De: Sr Dutra</title>
+
+  <!-- Fontes vinho, editorial cinema & escrito à mão -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,700&display=swap" rel="stylesheet"/>
+
+  <link rel="stylesheet" href="css/natal.css"/>
+</head>
+<body>
+
+  <!-- Partículas douradas e neve suave -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <canvas id="sparkle-canvas" aria-hidden="true"></canvas>
+
+  <!-- Varal de luzinhas quentes no topo -->
+  <div class="fairy-garland" aria-hidden="true">
+    <svg class="garland-wire" viewBox="0 0 1200 54" preserveAspectRatio="none">
+      <path d="M0 10 Q150 44 300 12 T600 12 T900 12 T1200 10" stroke="#e7c377" stroke-opacity="0.48" stroke-width="1.5" fill="none"/>
+    </svg>
+    <div class="garland-bulbs">
+      <span class="bulb gold"></span>
+      <span class="bulb ruby"></span>
+      <span class="bulb cream"></span>
+      <span class="bulb gold"></span>
+      <span class="bulb ruby"></span>
+      <span class="bulb cream"></span>
+      <span class="bulb gold"></span>
+      <span class="bulb ruby"></span>
+      <span class="bulb cream"></span>
+      <span class="bulb gold"></span>
+    </div>
+  </div>
+
+  <!-- Enfeites sutis na mesa ao redor (desktop) -->
+  <aside class="table-decor table-left" aria-hidden="true">
+    <div class="hanging-bauble b1">
+      <span class="b-string"></span>
+      <span class="b-cap"></span>
+      <span class="b-ball ruby"></span>
+    </div>
+    <span class="ambient-star s1">✦</span>
+    <svg class="ambient-holly" width="62" height="62" viewBox="0 0 64 64" fill="none">
+      <path d="M12 40C10 26 20 18 32 22C26 32 22 40 12 40Z" fill="#2d6346"/>
+      <path d="M52 40C54 26 44 18 32 22C38 32 42 40 52 40Z" fill="#1e4933"/>
+      <path d="M32 48C22 42 18 32 32 22C46 32 42 42 32 48Z" fill="#3a7856"/>
+      <circle cx="28" cy="24" r="4" fill="#d93f56"/>
+      <circle cx="36" cy="24" r="4" fill="#92192d"/>
+      <circle cx="32" cy="18" r="4" fill="#f05a70"/>
+    </svg>
+  </aside>
+
+  <aside class="table-decor table-right" aria-hidden="true">
+    <div class="hanging-bauble b2">
+      <span class="b-string"></span>
+      <span class="b-cap"></span>
+      <span class="b-ball gold"></span>
+    </div>
+    <svg class="ambient-holly flip" width="62" height="62" viewBox="0 0 64 64" fill="none">
+      <path d="M12 40C10 26 20 18 32 22C26 32 22 40 12 40Z" fill="#2d6346"/>
+      <path d="M52 40C54 26 44 18 32 22C38 32 42 40 52 40Z" fill="#1e4933"/>
+      <path d="M32 48C22 42 18 32 32 22C46 32 42 42 32 48Z" fill="#3a7856"/>
+      <circle cx="28" cy="24" r="4" fill="#d93f56"/>
+      <circle cx="36" cy="24" r="4" fill="#92192d"/>
+      <circle cx="32" cy="18" r="4" fill="#f05a70"/>
+    </svg>
+    <span class="ambient-star s2">✧</span>
+  </aside>
+
+  <!-- ================================================================ -->
+  <!-- INTRO: ÁRVORE DE NATAL DESCENDO DA ESTRELA                       -->
+  <!-- ================================================================ -->
+  <div id="tree-intro" class="tree-intro" role="presentation">
+    <div class="tree-intro-glow" aria-hidden="true"></div>
+    <canvas id="tree-dust-canvas" aria-hidden="true"></canvas>
+
+    <div class="tree-stage">
+      <svg id="xmas-tree-svg" class="xmas-tree-svg" viewBox="0 0 360 470" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="pineDeep" x1="180" y1="70" x2="180" y2="410" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#2e5642"/>
+            <stop offset="48%" stop-color="#1b3b2c"/>
+            <stop offset="100%" stop-color="#10251c"/>
+          </linearGradient>
+          <linearGradient id="pineEdge" x1="100" y1="90" x2="260" y2="390" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#3e6f56" stop-opacity="0.7"/>
+            <stop offset="50%" stop-color="#254c39" stop-opacity="0.25"/>
+            <stop offset="100%" stop-color="#122b20" stop-opacity="0.55"/>
+          </linearGradient>
+          <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fff4d1"/>
+            <stop offset="40%" stop-color="#e7c377"/>
+            <stop offset="75%" stop-color="#c99a49"/>
+            <stop offset="100%" stop-color="#f6df9d"/>
+          </linearGradient>
+          <linearGradient id="burgundyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#b52d43"/>
+            <stop offset="55%" stop-color="#761425"/>
+            <stop offset="100%" stop-color="#420914"/>
+          </linearGradient>
+          <linearGradient id="trunkGrad" x1="160" y1="395" x2="200" y2="440" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#5d3b29"/>
+            <stop offset="50%" stop-color="#40261a"/>
+            <stop offset="100%" stop-color="#2a170f"/>
+          </linearGradient>
+          <radialGradient id="starHalo" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fff5d2" stop-opacity="0.95"/>
+            <stop offset="35%" stop-color="#e6be6c" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#e6be6c" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="floorGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#e6be6c" stop-opacity="0.38"/>
+            <stop offset="60%" stop-color="#8b1d2e" stop-opacity="0.16"/>
+            <stop offset="100%" stop-color="#18050a" stop-opacity="0"/>
+          </radialGradient>
+          <clipPath id="treeRevealClip">
+            <rect id="tree-reveal-rect" x="0" y="0" width="360" height="0"/>
+          </clipPath>
+          <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="4" result="blur"/>
+            <feMerge>
+              <feMergeNode in="blur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+          <filter id="strongGlow" x="-80%" y="-80%" width="260%" height="260%">
+            <feGaussianBlur stdDeviation="7" result="blur"/>
+            <feMerge>
+              <feMergeNode in="blur"/>
+              <feMergeNode in="blur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+        </defs>
+
+        <ellipse id="tree-floor-glow" class="tree-floor-glow" cx="180" cy="436" rx="122" ry="18" fill="url(#floorGlow)"/>
+
+        <g clip-path="url(#treeRevealClip)">
+          <rect x="163" y="392" width="34" height="44" rx="5" fill="url(#trunkGrad)" stroke="#c99a49" stroke-opacity="0.3" stroke-width="1"/>
+          <path d="M170 398 V430 M184 396 V432" stroke="#24120c" stroke-opacity="0.45" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M180 262 C142 308 92 346 48 378 C90 388 124 374 140 388 C164 402 196 402 220 388 C236 374 270 388 312 378 C268 346 218 308 180 262 Z" fill="url(#pineDeep)" stroke="#e7c377" stroke-opacity="0.32" stroke-width="1.2"/>
+          <path d="M180 212 C146 254 104 288 68 318 C102 328 134 316 148 328 C168 342 192 342 212 328 C226 316 258 328 292 318 C256 288 214 254 180 212 Z" fill="url(#pineDeep)" stroke="#e7c377" stroke-opacity="0.34" stroke-width="1.2"/>
+          <path d="M180 162 C152 200 116 232 88 258 C118 268 144 256 156 268 C170 280 190 280 204 268 C216 256 242 268 272 258 C244 232 208 200 180 162 Z" fill="url(#pineDeep)" stroke="#e7c377" stroke-opacity="0.36" stroke-width="1.2"/>
+          <path d="M180 116 C158 148 128 178 106 202 C130 210 150 202 162 212 C174 222 186 222 198 212 C210 202 230 210 254 202 C232 178 202 148 180 116 Z" fill="url(#pineDeep)" stroke="#e7c377" stroke-opacity="0.38" stroke-width="1.2"/>
+          <path d="M180 76 C164 102 142 126 126 148 C144 156 160 148 170 156 C178 162 182 162 190 156 C200 148 216 156 234 148 C218 126 196 102 180 76 Z" fill="url(#pineDeep)" stroke="#e7c377" stroke-opacity="0.45" stroke-width="1.3"/>
+          <path d="M180 80 C166 104 146 126 132 144 M180 120 C160 150 134 176 112 198 M180 166 C154 202 122 230 94 254 M180 216 C148 256 110 286 74 314 M180 266 C144 310 98 344 56 374" stroke="url(#pineEdge)" stroke-width="3" stroke-linecap="round"/>
+          <path id="garland-1" class="garland-path" d="M150 126 Q180 146 210 132" stroke="url(#goldGrad)" stroke-width="2.6" stroke-linecap="round" fill="none" filter="url(#softGlow)"/>
+          <path id="garland-2" class="garland-path" d="M126 184 Q182 212 234 188" stroke="url(#goldGrad)" stroke-width="2.8" stroke-linecap="round" fill="none" filter="url(#softGlow)"/>
+          <path id="garland-3" class="garland-path" d="M104 242 Q180 278 256 246" stroke="url(#goldGrad)" stroke-width="3" stroke-linecap="round" fill="none" filter="url(#softGlow)"/>
+          <path id="garland-4" class="garland-path" d="M84 304 Q180 344 278 302" stroke="url(#goldGrad)" stroke-width="3.2" stroke-linecap="round" fill="none" filter="url(#softGlow)"/>
+          <path id="garland-5" class="garland-path" d="M64 364 Q180 408 298 362" stroke="url(#goldGrad)" stroke-width="3.4" stroke-linecap="round" fill="none" filter="url(#softGlow)"/>
+        </g>
+
+        <g id="tree-gifts" class="tree-gifts">
+          <g transform="translate(96, 398)">
+            <rect x="0" y="10" width="38" height="28" rx="3" fill="url(#burgundyGrad)" stroke="#e7c377" stroke-width="1.2"/>
+            <rect x="16" y="10" width="6" height="28" fill="url(#goldGrad)"/>
+            <rect x="0" y="21" width="38" height="5" fill="url(#goldGrad)"/>
+            <path d="M19 10 C12 2 6 6 12 10 Z M19 10 C26 2 32 6 26 10 Z" fill="url(#goldGrad)"/>
+          </g>
+          <g transform="translate(226, 404)">
+            <rect x="0" y="8" width="34" height="24" rx="3" fill="#e7c377" stroke="#6b1322" stroke-width="1.1"/>
+            <rect x="14" y="8" width="6" height="24" fill="url(#burgundyGrad)"/>
+            <rect x="0" y="17" width="34" height="5" fill="url(#burgundyGrad)"/>
+            <path d="M17 8 C11 1 6 5 11 8 Z M17 8 C23 1 28 5 23 8 Z" fill="url(#burgundyGrad)"/>
+          </g>
+        </g>
+
+        <g id="tree-ornaments">
+          <g transform="translate(160, 134)"><g class="ornament" style="--delay: 1.05s"><circle r="5.5" fill="url(#burgundyGrad)" stroke="#f6df9d" stroke-width="1"/><circle cx="-1.8" cy="-1.8" r="1.4" fill="#fff4d1" fill-opacity="0.7"/></g></g>
+          <g transform="translate(198, 138)"><g class="ornament" style="--delay: 1.15s"><circle r="5" fill="url(#goldGrad)"/><circle cx="-1.5" cy="-1.5" r="1.2" fill="#fff" fill-opacity="0.8"/></g></g>
+          <g transform="translate(138, 192)"><g class="ornament" style="--delay: 1.38s"><circle r="6.5" fill="url(#goldGrad)"/><circle cx="-2" cy="-2" r="1.6" fill="#fff" fill-opacity="0.8"/></g></g>
+          <g transform="translate(182, 180)"><g class="ornament" style="--delay: 1.48s"><circle r="6" fill="url(#burgundyGrad)" stroke="#f6df9d" stroke-width="1"/><circle cx="-2" cy="-2" r="1.5" fill="#fff4d1" fill-opacity="0.75"/></g></g>
+          <g transform="translate(222, 196)"><g class="ornament" style="--delay: 1.56s"><circle r="6.5" fill="#f3eadb" stroke="#c99a49" stroke-width="1.2"/><circle cx="-2" cy="-2" r="1.5" fill="#fff" fill-opacity="0.9"/></g></g>
+          <g transform="translate(120, 246)"><g class="ornament" style="--delay: 1.78s"><circle r="7" fill="url(#burgundyGrad)" stroke="#f6df9d" stroke-width="1.1"/><circle cx="-2.2" cy="-2.2" r="1.8" fill="#fff4d1" fill-opacity="0.7"/></g></g>
+          <g transform="translate(166, 250)"><g class="ornament" style="--delay: 1.88s"><circle r="6.5" fill="url(#goldGrad)"/><circle cx="-2" cy="-2" r="1.6" fill="#fff" fill-opacity="0.82"/></g></g>
+          <g transform="translate(212, 238)"><g class="ornament" style="--delay: 1.98s"><circle r="7" fill="#f3eadb" stroke="#c99a49" stroke-width="1.1"/><circle cx="-2" cy="-2" r="1.6" fill="#fff" fill-opacity="0.9"/></g></g>
+          <g transform="translate(246, 252)"><g class="ornament" style="--delay: 2.08s"><circle r="6.5" fill="url(#burgundyGrad)" stroke="#f6df9d" stroke-width="1"/><circle cx="-2" cy="-2" r="1.5" fill="#fff4d1" fill-opacity="0.7"/></g></g>
+          <g transform="translate(100, 304)"><g class="ornament" style="--delay: 2.28s"><circle r="7.5" fill="url(#goldGrad)"/><circle cx="-2.2" cy="-2.2" r="1.8" fill="#fff" fill-opacity="0.85"/></g></g>
+          <g transform="translate(148, 312)"><g class="ornament" style="--delay: 2.36s"><circle r="7.5" fill="url(#burgundyGrad)" stroke="#f6df9d" stroke-width="1.1"/><circle cx="-2.2" cy="-2.2" r="1.8" fill="#fff4d1" fill-opacity="0.7"/></g></g>
+          <g transform="translate(198, 304)"><g class="ornament" style="--delay: 2.45s"><circle r="7.5" fill="#f3eadb" stroke="#c99a49" stroke-width="1.2"/><circle cx="-2.2" cy="-2.2" r="1.8" fill="#fff" fill-opacity="0.9"/></g></g>
+          <g transform="translate(256, 308)"><g class="ornament" style="--delay: 2.54s"><circle r="7.5" fill="url(#goldGrad)"/><circle cx="-2.2" cy="-2.2" r="1.8" fill="#fff" fill-opacity="0.85"/></g></g>
+          <g transform="translate(78, 364)"><g class="ornament" style="--delay: 2.72s"><circle r="8" fill="url(#burgundyGrad)" stroke="#f6df9d" stroke-width="1.1"/><circle cx="-2.4" cy="-2.4" r="2" fill="#fff4d1" fill-opacity="0.72"/></g></g>
+          <g transform="translate(132, 372)"><g class="ornament" style="--delay: 2.8s"><circle r="8" fill="url(#goldGrad)"/><circle cx="-2.4" cy="-2.4" r="2" fill="#fff" fill-opacity="0.85"/></g></g>
+          <g transform="translate(186, 362)"><g class="ornament" style="--delay: 2.88s"><circle r="7.5" fill="url(#burgundyGrad)" stroke="#f6df9d" stroke-width="1.1"/><circle cx="-2.2" cy="-2.2" r="1.8" fill="#fff4d1" fill-opacity="0.72"/></g></g>
+          <g transform="translate(238, 372)"><g class="ornament" style="--delay: 2.96s"><circle r="8" fill="#f3eadb" stroke="#c99a49" stroke-width="1.2"/><circle cx="-2.4" cy="-2.4" r="2" fill="#fff" fill-opacity="0.9"/></g></g>
+          <g transform="translate(284, 364)"><g class="ornament" style="--delay: 3.04s"><circle r="8" fill="url(#goldGrad)"/><circle cx="-2.4" cy="-2.4" r="2" fill="#fff" fill-opacity="0.85"/></g></g>
+        </g>
+
+        <g id="tree-lights" filter="url(#softGlow)">
+          <circle class="t-light" style="--delay: 1.0s; --tw: 1.6s" cx="176" cy="112" r="3" fill="#fff6d4"/>
+          <circle class="t-light" style="--delay: 1.2s; --tw: 2.1s" cx="152" cy="144" r="2.8" fill="#ffd983"/>
+          <circle class="t-light" style="--delay: 1.3s; --tw: 1.8s" cx="212" cy="150" r="3" fill="#fff6d4"/>
+          <circle class="t-light" style="--delay: 1.45s; --tw: 2.2s" cx="164" cy="196" r="3.2" fill="#ffd983"/>
+          <circle class="t-light" style="--delay: 1.6s; --tw: 1.7s" cx="204" cy="204" r="2.8" fill="#ff9fb0"/>
+          <circle class="t-light" style="--delay: 1.75s; --tw: 2.0s" cx="122" cy="202" r="2.8" fill="#fff6d4"/>
+          <circle class="t-light" style="--delay: 1.9s; --tw: 1.9s" cx="144" cy="258" r="3.2" fill="#ffd983"/>
+          <circle class="t-light" style="--delay: 2.0s; --tw: 2.3s" cx="188" cy="260" r="3.2" fill="#fff6d4"/>
+          <circle class="t-light" style="--delay: 2.12s; --tw: 1.6s" cx="234" cy="262" r="2.8" fill="#ffd983"/>
+          <circle class="t-light" style="--delay: 2.25s; --tw: 2.1s" cx="98" cy="260" r="2.8" fill="#ff9fb0"/>
+          <circle class="t-light" style="--delay: 2.4s; --tw: 1.8s" cx="124" cy="318" r="3.4" fill="#fff6d4"/>
+          <circle class="t-light" style="--delay: 2.5s; --tw: 2.0s" cx="176" cy="322" r="3.2" fill="#ffd983"/>
+          <circle class="t-light" style="--delay: 2.62s; --tw: 1.7s" cx="228" cy="320" r="3.4" fill="#fff6d4"/>
+          <circle class="t-light" style="--delay: 2.75s; --tw: 2.3s" cx="272" cy="316" r="2.8" fill="#ff9fb0"/>
+          <circle class="t-light" style="--delay: 2.85s; --tw: 1.8s" cx="104" cy="378" r="3.4" fill="#ffd983"/>
+          <circle class="t-light" style="--delay: 2.95s; --tw: 2.1s" cx="158" cy="382" r="3.2" fill="#fff6d4"/>
+          <circle class="t-light" style="--delay: 3.05s; --tw: 1.6s" cx="214" cy="380" r="3.4" fill="#ffd983"/>
+          <circle class="t-light" style="--delay: 3.15s; --tw: 2.0s" cx="264" cy="378" r="3.2" fill="#fff6d4"/>
+        </g>
+
+        <g id="tree-bows">
+          <path class="ornament" style="--delay: 1.65s" d="M180 156 C172 148 164 152 172 160 Z M180 156 C188 148 196 152 188 160 Z M178 158 L174 167 M182 158 L186 167" fill="#c99a49" stroke="#fff4d1" stroke-width="0.9" stroke-linejoin="round"/>
+          <path class="ornament" style="--delay: 2.2s" d="M180 278 C170 268 162 274 170 282 Z M180 278 C190 268 198 274 190 282 Z M178 280 L173 292 M182 280 L187 292" fill="#9e2a3b" stroke="#f6df9d" stroke-width="0.9" stroke-linejoin="round"/>
+        </g>
+
+        <line id="star-drop-beam" class="star-drop-beam" x1="180" y1="62" x2="180" y2="412" stroke="url(#goldGrad)" stroke-width="2" stroke-linecap="round" filter="url(#softGlow)"/>
+
+        <g transform="translate(180, 56)">
+          <g id="tree-star" class="tree-star">
+            <circle r="48" fill="url(#starHalo)" class="star-halo-pulse"/>
+            <path d="M0 -30 L8 -9 L30 -9 L12 5 L19 26 L0 13 L-19 26 L-12 5 L-30 -9 L-8 -9 Z" fill="url(#goldGrad)" stroke="#fff8e0" stroke-width="1.2" filter="url(#strongGlow)"/>
+            <path d="M0 -18 L3 -4 L18 0 L3 4 L0 18 L-3 4 L-18 0 L-3 -4 Z" fill="#fffaf0" fill-opacity="0.9"/>
+          </g>
+        </g>
+      </svg>
+
+      <p class="tree-intro-caption">Feliz Natal, Sr Ludke</p>
+    </div>
+
+    <button id="btn-skip-intro" type="button" class="skip-intro-btn">
+      pular →
+    </button>
+  </div>
+
+  <!-- Controles discretos no canto superior -->
+  <div class="top-controls" aria-label="Controles visuais">
+    <button id="btn-replay-tree" type="button" class="control-pill" title="Rever animação da árvore" aria-label="Rever animação da árvore">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 2L14.6 8.2L21.2 8.8L16.2 13.2L17.7 19.8L12 16.3L6.3 19.8L7.8 13.2L2.8 8.8L9.4 8.2L12 2Z"/>
+      </svg>
+      <span class="hide-mobile">Árvore</span>
+    </button>
+    <button id="btn-toggle-snow" type="button" class="control-pill" title="Alternar brilho e neve" aria-label="Alternar efeito de neve">
+      <span id="snow-dot" aria-hidden="true">✦</span>
+      <span id="snow-label">Brilho: ON</span>
+    </button>
+  </div>
+
+  <!-- ================================================================ -->
+  <!-- CARTÃO FÍSICO DOBRADO EM 3D (CAPA → 2 PÁGINAS → CONTRACAPA)      -->
+  <!-- ================================================================ -->
+  <main id="card-stage" class="card-stage">
+    <div class="scene-3d">
+      <div id="card-rig" class="card-rig state-closed">
+
+        <!-- ============================================================ -->
+        <!-- FOLHA 1 (FRENTE = CAPA  |  VERSO = PÁGINA ESQUERDA)          -->
+        <!-- ============================================================ -->
+        <div class="leaf leaf-front" id="leaf-front">
+
+          <!-- ── FACE A: CAPA (ESTILO AUTORAL, CINEMA/ZINE & VINHO) ── -->
+          <div class="face cover-face">
+            <!-- Borda perfurada estilo película de filme / ticket -->
+            <div class="film-strip left" aria-hidden="true"></div>
+            <div class="film-strip right" aria-hidden="true"></div>
+
+            <!-- Brilho diagonal quente (light leak) -->
+            <div class="cover-light-leak" aria-hidden="true"></div>
+            <div class="cover-grain" aria-hidden="true"></div>
+
+            <!-- Adesivos / selos autorais assimétricos -->
+            <div class="cover-ticket-tag" aria-hidden="true">
+              <span>ED. NATAL</span>
+              <strong>25 • DEZ • 2026</strong>
+            </div>
+
+            <svg class="cover-holly-accent" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M8 38C6 22 18 14 32 20C26 32 20 40 8 38Z" fill="#2f6b4b"/>
+              <path d="M56 38C58 22 46 14 32 20C38 32 44 40 56 38Z" fill="#1d4932"/>
+              <path d="M32 48C20 40 16 28 32 18C48 28 44 40 32 48Z" fill="#3f825e"/>
+              <circle cx="27" cy="22" r="4.2" fill="#e54058"/>
+              <circle cx="37" cy="22" r="4.2" fill="#a21c31"/>
+              <circle cx="32" cy="15" r="4" fill="#f7c86b"/>
+            </svg>
+
+            <span class="cover-spark s-a" aria-hidden="true">✦</span>
+            <span class="cover-spark s-b" aria-hidden="true">✧</span>
+            <span class="cover-spark s-c" aria-hidden="true">✦</span>
+
+            <!-- Etiquetas de papel creme com fita (DE / PARA) -->
+            <div class="cover-labels">
+              <span class="taped-label rot-l">
+                <i class="mini-tape" aria-hidden="true"></i>
+                De: <b>Sr Dutra</b>
+              </span>
+              <span class="taped-label rot-r">
+                <i class="mini-tape ruby" aria-hidden="true"></i>
+                Para: <b>Sr Ludke</b>
+              </span>
+            </div>
+
+            <!-- Bloco de título estiloso e descomplicado -->
+            <div class="cover-title-block">
+              <span class="cover-kicker">★ um cartão de fim de ano ★</span>
+              <h1 class="cover-headline">
+                <span class="hl-top">Feliz</span>
+                <span class="hl-bot">Natal</span>
+              </h1>
+              <p class="cover-sub">~ uma lembrancinha bem pequena ~</p>
+            </div>
+
+            <!-- Mini recorte / fita com doodle natalino descontraído -->
+            <div class="cover-badge-row" aria-hidden="true">
+              <span class="tiny-stamp">25<br/><small>DEZ</small></span>
+              <svg class="mini-pine-doodle" width="66" height="72" viewBox="0 0 64 72" fill="none">
+                <path d="M32 4L34.5 11L42 11.5L36 16L38 23L32 19L26 23L28 16L22 11.5L29.5 11L32 4Z" fill="#f6df9d"/>
+                <path d="M32 20L19 37H26L14 52H24L11 66H53L40 52H50L38 37H45L32 20Z" fill="#23573d" stroke="#e7c377" stroke-width="1.3" stroke-linejoin="round"/>
+                <path d="M22 37Q32 44 42 37M17 52Q32 60 47 52" stroke="#f6df9d" stroke-width="1.3" stroke-linecap="round"/>
+                <circle cx="28" cy="33" r="2.5" fill="#e54058"/>
+                <circle cx="38" cy="45" r="2.5" fill="#fff3cf"/>
+                <circle cx="23" cy="57" r="2.6" fill="#e54058"/>
+                <circle cx="40" cy="60" r="2.4" fill="#f6df9d"/>
+                <rect x="29" y="66" width="6" height="5" rx="1" fill="#633c29"/>
+              </svg>
+              <span class="tiny-stamp alt">NOITE<br/><small>FELIZ</small></span>
+            </div>
+
+            <!-- Botão SEM TEXTO, dentro da capa, como um lacre dourado preso na fita -->
+            <div class="cover-open-strip">
+              <button id="btn-open-card" type="button" class="ornate-open-btn" aria-label="Abrir cartão">
+                <span class="ornate-ring outer" aria-hidden="true"></span>
+                <span class="ornate-ribbon left" aria-hidden="true"></span>
+                <span class="ornate-ribbon right" aria-hidden="true"></span>
+                <span class="ornate-core" aria-hidden="true">
+                  <svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+                    <path d="M24 5L27.5 16.5L39 20L27.5 23.5L24 35L20.5 23.5L9 20L20.5 16.5L24 5Z" fill="#4f0b18"/>
+                    <path d="M24 11L26 18L33 20L26 22L24 29L22 22L15 20L22 18L24 11Z" fill="#fff2cc" fill-opacity="0.72"/>
+                    <circle cx="24" cy="20" r="2.4" fill="#4f0b18"/>
+                  </svg>
+                </span>
+                <span class="ornate-shimmer" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- ── FACE B: PÁGINA INTERNA ESQUERDA ── -->
+          <div class="face paper-face inside-left">
+            <div class="paper-spine-shadow right" aria-hidden="true"></div>
+
+            <!-- Azevinho no cantinho superior esquerdo -->
+            <svg class="page-holly tl" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M6 12C20 6 32 14 28 28C16 28 6 20 6 12Z" fill="#2d6346"/>
+              <path d="M12 40C6 26 14 16 28 24C26 36 18 42 12 40Z" fill="#1e4933"/>
+              <circle cx="24" cy="20" r="3.6" fill="#d63d51"/>
+              <circle cx="30" cy="14" r="3.1" fill="#9a1e31"/>
+              <circle cx="31" cy="22" r="2.9" fill="#e5b357"/>
+            </svg>
+
+            <div class="page-stamp" aria-hidden="true">
+              <span>★</span>
+              <strong>25</strong>
+              <span>DEZ</span>
+            </div>
+
+            <!-- Cabeçalho interno -->
+            <header class="inside-header">
+              <h2 class="inside-title">Feliz Natal!</h2>
+              <p class="inside-tagline">do fundo do meu coração</p>
+            </header>
+
+            <!-- Bilhete principal nº 01 -->
+            <article class="scrap-note note-one">
+              <span class="washi gold tl" aria-hidden="true"></span>
+              <span class="washi wine tr" aria-hidden="true"></span>
+              <span class="note-tag">Bilhete nº 01</span>
+              <h3 class="note-heading">Só queria te lembrar disso</h3>
+              <p class="note-copy">
+                Queria te desejar um ótimo natal antes de tudo (os textos são livres de IA tá KKKKKK) e te dizer também a pessoa incrível que você é, nos conhecemos faz um tempo considerável e você continua sendo extremamente incrível em todos os aspectos que uma pessoa possa ser, isso é muito legal, espero de coração que a vida não tire isso de você.
+              </p>
+            </article>
+
+            <!-- Pacotinho embrulhado #1 espalhado na página esquerda -->
+            <div class="scattered-slot slot-1">
+              <button type="button" class="gift-parcel theme-wine tilt-neg" aria-expanded="false">
+                <span class="parcel-content">
+                  <span class="parcel-num">01</span>
+                  <span class="parcel-text">o senhor é alguem importante pra mim, sabia?</span>
+                </span>
+                <span class="parcel-wrap" aria-hidden="true">
+                  <span class="wrap-ribbon-v"></span>
+                  <span class="wrap-ribbon-h"></span>
+                  <span class="wrap-bow">
+                    <span class="bow-loop l"></span>
+                    <span class="bow-loop r"></span>
+                    <span class="bow-knot"></span>
+                  </span>
+                  <span class="wrap-tag">01</span>
+                </span>
+              </button>
+            </div>
+
+            <span class="page-doodle-star left-b" aria-hidden="true">✦</span>
+
+            <!-- Dobra de página no canto inferior esquerdo (fechar capa) -->
+            <button id="btn-close-card" type="button" class="corner-turn corner-left" title="Fechar cartão" aria-label="Voltar para a capa">
+              <span>← capa</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- FOLHA 2 (FRENTE = PÁGINA DIREITA  |  VERSO = CONTRACAPA)     -->
+        <!-- ============================================================ -->
+        <div class="leaf leaf-back" id="leaf-back">
+
+          <!-- ── FACE A: PÁGINA INTERNA DIREITA ── -->
+          <div class="face paper-face inside-right">
+            <div class="paper-spine-shadow left" aria-hidden="true"></div>
+
+            <!-- Azevinho no cantinho superior direito -->
+            <svg class="page-holly tr" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M6 12C20 6 32 14 28 28C16 28 6 20 6 12Z" fill="#2d6346"/>
+              <path d="M12 40C6 26 14 16 28 24C26 36 18 42 12 40Z" fill="#1e4933"/>
+              <circle cx="24" cy="20" r="3.6" fill="#d63d51"/>
+              <circle cx="30" cy="14" r="3.1" fill="#9a1e31"/>
+              <circle cx="31" cy="22" r="2.9" fill="#e5b357"/>
+            </svg>
+
+            <!-- Pacotinho embrulhado #2 no topo esquerdo da página direita -->
+            <div class="scattered-slot slot-2">
+              <button type="button" class="gift-parcel theme-gold tilt-pos" aria-expanded="false">
+                <span class="parcel-content">
+                  <span class="parcel-num">02</span>
+                  <span class="parcel-text">ainda quero cair de bebado com você algum dia, isso já virou meta de vida</span>
+                </span>
+                <span class="parcel-wrap" aria-hidden="true">
+                  <span class="wrap-ribbon-v"></span>
+                  <span class="wrap-ribbon-h"></span>
+                  <span class="wrap-bow">
+                    <span class="bow-loop l"></span>
+                    <span class="bow-loop r"></span>
+                    <span class="bow-knot"></span>
+                  </span>
+                  <span class="wrap-tag">02</span>
+                </span>
+              </button>
+            </div>
+
+            <!-- Bilhete principal nº 02: Wish list -->
+            <article class="scrap-note note-two">
+              <span class="washi pine tr" aria-hidden="true"></span>
+              <span class="wax-mini" aria-hidden="true">02</span>
+              <span class="note-tag gold">Bilhete nº 02</span>
+              <h3 class="note-heading italic">Wish list</h3>
+              <p class="note-copy compact">
+                Um cartão de natal não é um bom cartão de natal sem a parte clichê de uma pessoa desejar coisas pra outra né. Bem, eu desejo que você cresça naquilo que mais deseja, pq de verdade, você tem muito potencial no ramo cinematográfico! Não sei ao certo o que levou aquele ser humano a dizer que te odeia, mas tenho certeza que não vale tanto a pena levar isso pro coração, se essa pessoa te odeia, existem muitas outras (como a ana) que te amam de verdade. No fim só desejo duas coisas para a sua vida, paz e a felicidade que você escolher! te adoro Richard.
+              </p>
+            </article>
+
+            <!-- Pacotinho embrulhado #3 espalhado abaixo -->
+            <div class="scattered-slot slot-3">
+              <button type="button" class="gift-parcel theme-pine tilt-neg-sm" aria-expanded="false">
+                <span class="parcel-content">
+                  <span class="parcel-num">03</span>
+                  <span class="parcel-text">os seus trabalhos como diretor são fodas demais, preciso sempre pontuar isso</span>
+                </span>
+                <span class="parcel-wrap" aria-hidden="true">
+                  <span class="wrap-ribbon-v"></span>
+                  <span class="wrap-ribbon-h"></span>
+                  <span class="wrap-bow">
+                    <span class="bow-loop l"></span>
+                    <span class="bow-loop r"></span>
+                    <span class="bow-knot"></span>
+                  </span>
+                  <span class="wrap-tag">03</span>
+                </span>
+              </button>
+            </div>
+
+            <!-- Mensagem final / assinatura no rodapé da página direita -->
+            <footer class="card-signoff">
+              <p class="signoff-title">Aproveita o seu fim de ano!</p>
+              <p class="signoff-name">Com amor, João &lt;3</p>
+            </footer>
+
+            <!-- Dobra de página no canto inferior direito (virar para a contracapa) -->
+            <button id="btn-to-back" type="button" class="corner-turn corner-right" title="Virar para a contracapa" aria-label="Virar para a contracapa">
+              <span>verso →</span>
+            </button>
+          </div>
+
+          <!-- ── FACE B: CONTRACAPA / VERSO (BOLA 8 + GORRO + BOAS FESTAS) ── -->
+          <div class="face back-face">
+            <div class="film-strip left" aria-hidden="true"></div>
+            <div class="film-strip right" aria-hidden="true"></div>
+            <div class="cover-light-leak back-leak" aria-hidden="true"></div>
+            <div class="cover-grain" aria-hidden="true"></div>
+
+            <span class="cover-spark s-a" aria-hidden="true">✦</span>
+            <span class="cover-spark s-b" aria-hidden="true">✧</span>
+            <span class="cover-spark s-c" aria-hidden="true">✦</span>
+            <span class="cover-spark s-d" aria-hidden="true">✧</span>
+
+            <svg class="back-holly" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M8 38C6 22 18 14 32 20C26 32 20 40 8 38Z" fill="#2f6b4b"/>
+              <path d="M56 38C58 22 46 14 32 20C38 32 44 40 56 38Z" fill="#1d4932"/>
+              <path d="M32 48C20 40 16 28 32 18C48 28 44 40 32 48Z" fill="#3f825e"/>
+              <circle cx="27" cy="22" r="4.2" fill="#e54058"/>
+              <circle cx="37" cy="22" r="4.2" fill="#a21c31"/>
+              <circle cx="32" cy="15" r="4" fill="#f7c86b"/>
+            </svg>
+
+            <!-- Bola de bilhar 8 com gorro de Papai Noel -->
+            <div class="eightball-wrap">
+              <svg class="eightball-svg" viewBox="0 0 260 270" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bola de bilhar número 8 usando um gorro de Papai Noel">
+                <defs>
+                  <radialGradient id="ballBody" cx="34%" cy="30%" r="72%">
+                    <stop offset="0%" stop-color="#55555c"/>
+                    <stop offset="22%" stop-color="#222226"/>
+                    <stop offset="58%" stop-color="#0d0d10"/>
+                    <stop offset="100%" stop-color="#030304"/>
+                  </radialGradient>
+                  <radialGradient id="ballRim" cx="72%" cy="82%" r="48%">
+                    <stop offset="0%" stop-color="#e7c377" stop-opacity="0.32"/>
+                    <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+                  </radialGradient>
+                  <radialGradient id="ballWhite" cx="42%" cy="38%" r="65%">
+                    <stop offset="0%" stop-color="#ffffff"/>
+                    <stop offset="72%" stop-color="#f2ecdf"/>
+                    <stop offset="100%" stop-color="#d8ccb6"/>
+                  </radialGradient>
+                  <linearGradient id="santaRed" x1="60" y1="20" x2="210" y2="120" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#e5394f"/>
+                    <stop offset="48%" stop-color="#ad162b"/>
+                    <stop offset="100%" stop-color="#610a17"/>
+                  </linearGradient>
+                  <linearGradient id="santaShade" x1="90" y1="30" x2="185" y2="115" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#ff99a7" stop-opacity="0.35"/>
+                    <stop offset="55%" stop-color="#a81529" stop-opacity="0"/>
+                    <stop offset="100%" stop-color="#2e040a" stop-opacity="0.48"/>
+                  </linearGradient>
+                  <radialGradient id="fluffGrad" cx="40%" cy="35%" r="70%">
+                    <stop offset="0%" stop-color="#ffffff"/>
+                    <stop offset="68%" stop-color="#f5efe3"/>
+                    <stop offset="100%" stop-color="#d8ceb9"/>
+                  </radialGradient>
+                  <radialGradient id="shadowFloor" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#000000" stop-opacity="0.68"/>
+                    <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+
+                <ellipse cx="130" cy="242" rx="74" ry="14" fill="url(#shadowFloor)"/>
+                <circle cx="130" cy="160" r="82" fill="url(#ballBody)" stroke="#33333a" stroke-width="1"/>
+                <circle cx="130" cy="160" r="82" fill="url(#ballRim)"/>
+                <circle cx="128" cy="164" r="35" fill="url(#ballWhite)" stroke="#d5c8b0" stroke-width="1"/>
+                <text x="128" y="182" text-anchor="middle" font-family="Georgia, 'Playfair Display', serif" font-weight="700" font-size="52" fill="#121215">8</text>
+                <ellipse cx="94" cy="122" rx="22" ry="12" transform="rotate(-32 94 122)" fill="#ffffff" fill-opacity="0.28"/>
+                <ellipse cx="86" cy="116" rx="10" ry="5" transform="rotate(-32 86 116)" fill="#ffffff" fill-opacity="0.54"/>
+                <path d="M172 214 A68 68 0 0 1 130 232" stroke="#fff6de" stroke-opacity="0.22" stroke-width="3" stroke-linecap="round"/>
+
+                <!-- Gorro de Papai Noel -->
+                <g transform="translate(-4, -2) rotate(-12 130 100)">
+                  <path d="M62 96 C66 48 96 18 142 18 C178 18 206 44 218 82 C202 68 188 58 176 62 C180 74 182 86 182 96 Z" fill="url(#santaRed)" stroke="#520813" stroke-width="1.2" stroke-linejoin="round"/>
+                  <path d="M62 96 C66 48 96 18 142 18 C178 18 206 44 218 82 C202 68 188 58 176 62 C180 74 182 86 182 96 Z" fill="url(#santaShade)"/>
+                  <path d="M168 30 C196 34 218 56 220 90 C206 84 192 78 182 80 C180 62 174 44 168 30 Z" fill="url(#santaRed)" stroke="#520813" stroke-width="1"/>
+                  <path d="M84 72 C96 44 118 28 146 26" stroke="#ffd8de" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round"/>
+                  <g fill="url(#fluffGrad)" stroke="#d8ccb4" stroke-width="1">
+                    <circle cx="64" cy="96" r="14"/>
+                    <circle cx="84" cy="92" r="15.5"/>
+                    <circle cx="106" cy="90" r="16"/>
+                    <circle cx="128" cy="89" r="16.5"/>
+                    <circle cx="150" cy="90" r="16"/>
+                    <circle cx="171" cy="93" r="15"/>
+                    <circle cx="187" cy="97" r="13"/>
+                    <rect x="64" y="84" width="122" height="22" rx="11" stroke="none"/>
+                  </g>
+                  <g transform="translate(220, 96)">
+                    <circle r="15" fill="url(#fluffGrad)" stroke="#d8ccb4" stroke-width="1.1"/>
+                    <circle cx="-5" cy="-4" r="5" fill="#ffffff" fill-opacity="0.8"/>
+                  </g>
+                </g>
+              </svg>
+            </div>
+
+            <p class="boas-festas-title">boas festas</p>
+
+            <span class="back-stamp">sr dutra → sr ludke • 2026</span>
+
+            <!-- Dobra para voltar para dentro do cartão -->
+            <button id="btn-back-inside" type="button" class="corner-turn corner-dark" title="Voltar para o interior" aria-label="Voltar para o interior do cartão">
+              <span>← voltar</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
